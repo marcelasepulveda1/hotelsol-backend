@@ -372,13 +372,13 @@ Se ejecutan con `mvn test`, o en IntelliJ con clic derecho en `src/test` → *Ru
 
 ### 9.2 Evidencias del backend real (AWS)
 
-Estas figuras se tomaron con el backend publicado en la instancia EC2 *backend_server* (Spring Boot + MySQL), al que se accede por `http://3.84.223.117`.
+Estas figuras se tomaron con el backend publicado en la instancia EC2 *backend_server* (Spring Boot + MySQL), al que se accede por `http://18.215.166.90`.
 
 **Figura 7. Swagger con todos los grupos de endpoints**
 
 <img src="img/backend/07-swagger.png" alt="Swagger UI" width="800" style="border:1px solid #000">
 
-*Nota.* `http://3.84.223.117/swagger-ui/index.html`. Los endpoints están agrupados en Autenticación, Categorías, Habitaciones, Reservas, Servicios y Usuarios. El candado indica las rutas que necesitan token (botón **Authorize**).
+*Nota.* `http://18.215.166.90/swagger-ui/index.html`. Los endpoints están agrupados en Autenticación, Categorías, Habitaciones, Reservas, Servicios y Usuarios. El candado indica las rutas que necesitan token (botón **Authorize**).
 
 <!-- FIGURAS 8 a 12: pendientes (pantallazos tomados por la autora en Swagger y en Chrome) -->
 

@@ -97,7 +97,7 @@ Abrir `http://localhost:5173` en el navegador.
 | Cliente | juan@correo.cl | juan123 |
 
 ### Sitio publicado en AWS
-El sistema también está publicado en dos instancias EC2 de AWS: el frontend se sirve con Nginx y el backend corre como servicio con MySQL (ver *Despliegue_AWS.md*). Mientras el laboratorio está encendido, se abre en `http://3.84.223.117`. **Todas las figuras de este manual se tomaron en ese sitio publicado**, con el backend real.
+El sistema también está publicado en dos instancias EC2 de AWS: el frontend se sirve con Nginx y el backend corre como servicio con MySQL (ver *Despliegue_AWS.md*). Mientras el laboratorio está encendido, se abre en `http://18.215.166.90`. **Todas las figuras de este manual se tomaron en ese sitio publicado**, con el backend real.
 
 ---
 
