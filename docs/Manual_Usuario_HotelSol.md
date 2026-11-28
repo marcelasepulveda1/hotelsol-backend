@@ -96,6 +96,9 @@ Abrir `http://localhost:5173` en el navegador.
 | Vendedor | vendedor@hotelsol.cl | vendedor123 |
 | Cliente | juan@correo.cl | juan123 |
 
+### Sitio publicado en AWS
+El sistema también está publicado en dos instancias EC2 de AWS: el frontend se sirve con Nginx y el backend corre como servicio con MySQL (ver *Despliegue_AWS.md*). Mientras el laboratorio está encendido, se abre en `http://3.84.223.117`. **Todas las figuras de este manual se tomaron en ese sitio publicado**, con el backend real.
+
 ---
 
 ## 4. Comenzando
@@ -211,7 +214,7 @@ En **Ingresar → Regístrate**, el cliente completa su nombre, correo y una con
 
 <img src="img/manual/12-reserva-exitosa.png" alt="Reserva confirmada" width="800" style="border:1px solid #000">
 
-*Nota.* El backend creó la reserva **RS006**. Validó la disponibilidad y calculó el total en el servidor. Desde aquí se puede ir a *Ver mis reservas*.
+*Nota.* El backend creó la reserva **RS007**. Validó la disponibilidad y calculó el total en el servidor. Desde aquí se puede ir a *Ver mis reservas*.
 
 
 **Ver mis reservas.**
