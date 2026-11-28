@@ -18,8 +18,8 @@ Está dirigido a desarrolladores y administradores que necesiten mantener, proba
 
 | Dato | Valor |
 |---|---|
-| URL de la API | `http://localhost:8080/api/v1` (local) · `http://<IP-pública-EC2>:8080/api/v1` (AWS) |
-| URL Swagger | `http://localhost:8080/swagger-ui.html` |
+| URL de la API | `http://localhost:8080/api/v1` (local) · `http://<IP pública de crud-spring-react>/api/v1` (AWS, a través de nginx) |
+| URL Swagger | `http://localhost:8080/swagger-ui.html` (local) · `http://<IP pública>/swagger-ui/index.html` (AWS) |
 | Frontend | `http://localhost:5173` (Vite) |
 | Repositorio backend | https://github.com/marcelasepulveda1/hotelsol-backend |
 | Repositorio frontend | https://github.com/marcelasepulveda1/hotelsol-frontend |

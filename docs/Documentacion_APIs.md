@@ -4,7 +4,7 @@
 
 | Dato | Valor |
 |---|---|
-| **URL de la API** | `http://localhost:8080/api/v1` (local) · `http://<IP-pública-EC2>:8080/api/v1` (AWS) |
+| **URL de la API** | `http://localhost:8080/api/v1` (local) · `http://<IP pública de crud-spring-react>/api/v1` (AWS) |
 | **URL Swagger** | `http://localhost:8080/swagger-ui.html` |
 | **Especificación OpenAPI (JSON)** | `http://localhost:8080/v3/api-docs` |
 | **Formato** | JSON (`Content-Type: application/json`) |

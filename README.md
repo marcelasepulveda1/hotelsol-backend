@@ -132,3 +132,4 @@ Para probar las rutas protegidas:
 - [Documentación de APIs](docs/Documentacion_APIs.md)
 - [Documento de APIs e Integración](docs/Documento_APIs_Integracion.md)
 - [Manual de usuario](docs/Manual_Usuario_HotelSol.md)
+- [Despliegue en AWS (EC2)](docs/Despliegue_AWS.md)
