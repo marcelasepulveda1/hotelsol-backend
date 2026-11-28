@@ -66,7 +66,8 @@ class ReservaServiceTest {
         ReservaResponse res = reservaService.crear(req, "juan@correo.cl");
 
         assertThat(res.noches()).isEqualTo(3);
-        assertThat(res.total()).isEqualTo(3 * 65000 + 3 * 8000); // 219.000
+        // HB002 está en oferta: 65.000 - 20% = 52.000 por noche
+        assertThat(res.total()).isEqualTo(3 * 52000 + 3 * 8000); // 180.000
         assertThat(res.codigo()).isEqualTo("RS007");
         assertThat(res.estado()).isEqualTo(EstadoReserva.RESERVADO);
         assertThat(res.detalles()).hasSize(2);

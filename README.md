@@ -125,3 +125,10 @@ Para probar las rutas protegidas:
 - Solo se reservan habitaciones en estado **Disponible**.
 - **Sin sobreventa:** no se puede reservar una habitación si se cruza con otra reserva activa (RESERVADO, CHECK_IN u HOSPEDADO).
 - El **total lo calcula el servidor**: noches × precio de la habitación + cantidad × precio de cada servicio.
+
+## Documentos de la entrega (EP3)
+
+- [ERS versión 3 (final)](docs/ERS_V3_HotelSol.md)
+- [Documentación de APIs](docs/Documentacion_APIs.md)
+- [Documento de APIs e Integración](docs/Documento_APIs_Integracion.md)
+- [Manual de usuario](docs/Manual_Usuario_HotelSol.md)

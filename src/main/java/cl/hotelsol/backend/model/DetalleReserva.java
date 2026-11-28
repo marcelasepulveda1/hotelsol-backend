@@ -46,10 +46,11 @@ public class DetalleReserva {
     public static DetalleReserva deHabitacion(Habitacion habitacion, int noches) {
         DetalleReserva d = new DetalleReserva();
         d.habitacion = habitacion;
-        d.descripcion = "Habitación " + habitacion.getCodigo() + " - " + habitacion.getCategoria().getNombre();
+        d.descripcion = "Habitación " + habitacion.getCodigo() + " - " + habitacion.getCategoria().getNombre()
+                + (habitacion.isOferta() ? " (oferta -" + Habitacion.DESCUENTO_OFERTA + "%)" : "");
         d.cantidad = noches;
-        d.precioUnitario = habitacion.getPrecio();
-        d.subtotal = noches * habitacion.getPrecio();
+        d.precioUnitario = habitacion.getPrecioFinal();
+        d.subtotal = noches * habitacion.getPrecioFinal();
         return d;
     }
 

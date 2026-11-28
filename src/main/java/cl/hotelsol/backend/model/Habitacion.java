@@ -49,6 +49,17 @@ public class Habitacion {
         this.categoria = categoria;
     }
 
+    /** Porcentaje de descuento de las habitaciones en oferta. */
+    public static final int DESCUENTO_OFERTA = 20;
+
+    /** Precio por noche que se cobra: con 20% de descuento si está en oferta. Se envía al frontend como "precioFinal". */
+    public Integer getPrecioFinal() {
+        if (precio == null) {
+            return null;
+        }
+        return oferta ? precio * (100 - DESCUENTO_OFERTA) / 100 : precio;
+    }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getCodigo() { return codigo; }

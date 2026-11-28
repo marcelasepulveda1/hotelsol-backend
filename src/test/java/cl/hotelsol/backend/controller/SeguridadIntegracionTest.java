@@ -103,7 +103,7 @@ class SeguridadIntegracionTest {
                         .contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.noches").value(2))
-                .andExpect(jsonPath("$.total").value(180000));
+                .andExpect(jsonPath("$.total").value(144000)); // HB004 en oferta: 72.000 x 2 noches
 
         // La misma habitación en las mismas fechas ya no está disponible (sin sobreventa)
         mvc.perform(post("/api/v1/reservas").header("Authorization", cliente)
