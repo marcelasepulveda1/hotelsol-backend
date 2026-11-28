@@ -301,6 +301,24 @@ El administrador tiene **acceso total**.
 *Nota.* Formulario para crear usuarios con su rol y la tabla de usuarios con su estado. Los usuarios desactivados ya no pueden iniciar sesión, pero se conservan sus reservas.
 
 
+### 5.4 Funciones destacadas
+
+**Buscador de disponibilidad.** En la portada se eligen la fecha de llegada, la de salida y la cantidad de huéspedes, y se presiona **🔎 Buscar disponibilidad**. El sistema consulta al backend qué habitaciones están libres en esas fechas y muestra solo las que tienen capacidad suficiente. Al abrir el detalle de una habitación, las fechas ya quedan elegidas.
+
+**Figura 25. Resultado del buscador de disponibilidad**
+
+<img src="img/manual/25-buscador-disponibilidad.png" alt="Buscador de disponibilidad" width="800" style="border:1px solid #000">
+
+*Nota.* El aviso indica cuántas habitaciones hay disponibles, las fechas, las noches y los huéspedes. El botón *Ver todas* quita el filtro.
+
+**Modo oscuro.** El botón 🌙 de la barra superior cambia el sitio a colores oscuros, más cómodos de noche. El botón ☀️ vuelve al modo claro. La elección queda guardada para la próxima visita.
+
+**Figura 26. Sitio en modo oscuro**
+
+<img src="img/manual/26-modo-oscuro.png" alt="Modo oscuro" width="800" style="border:1px solid #000">
+
+*Nota.* Se usa el soporte de temas de Bootstrap 5.3 (`data-bs-theme`) con la paleta de HotelSol adaptada a fondo oscuro.
+
 ---
 
 ## 6. Navegación por el software
@@ -313,6 +331,7 @@ El administrador tiene **acceso total**.
 | **Panel vendedor** / **Admin** | Barra superior | Solo Vendedor o Administrador: el panel interno |
 | **Ingresar** / **Hola, nombre [Rol]** + **Salir** | Barra superior, a la derecha | Iniciar o cerrar sesión |
 | **🛏 Mi reserva (n)** | Barra superior, a la derecha | Carrito. No aparece para el Vendedor |
+| **🌙 / ☀️** | Barra superior, a la derecha | Cambia entre el modo oscuro y el claro |
 | Menú ☰ | Celulares | En pantallas pequeñas, las opciones se agrupan en este botón |
 
 **Figura 24. La sesión se mantiene al recargar la página**
