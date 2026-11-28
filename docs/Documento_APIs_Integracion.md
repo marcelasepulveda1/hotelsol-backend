@@ -370,17 +370,26 @@ Se ejecutan con `mvn test`, o en IntelliJ con clic derecho en `src/test` → *Ru
 
 *Nota.* `RutaProtegida` bloquea la entrada de un CLIENTE a `/admin`.
 
-### 9.2 Evidencias del backend (agregar con el backend en ejecución)
+### 9.2 Evidencias del backend real (AWS)
 
-> ⚠️ **Pendiente: tomar estos pantallazos con el backend real encendido** y guardarlos en `docs/img/backend/`.
+Estas figuras se tomaron con el backend publicado en la instancia EC2 *backend_server* (Spring Boot + MySQL), al que se accede por `http://3.84.223.117`.
 
-| Figura | Qué capturar | Cómo |
-|---|---|---|
-| 7 | Swagger con todos los grupos de endpoints | Abrir `http://localhost:8080/swagger-ui.html` |
-| 8 | Login en Swagger con la respuesta 200 y los tokens | `POST /api/v1/auth/login` → *Try it out* |
-| 9 | Botón **Authorize** con el token pegado | Pegar el accessToken |
-| 10 | `POST /reservas` con respuesta 201, y luego la misma petición con respuesta **409** | Repetir la petición |
-| 11 | Petición con el token del vendedor a `POST /habitaciones` → **403** | Login como vendedor y Authorize |
-| 12 | Pestaña **Red (Network)** del navegador (F12) mostrando `POST /api/v1/reservas` con el header `Authorization: Bearer …` | Confirmar una reserva desde el frontend |
-| 13 | Tablas en MySQL Workbench (`SELECT * FROM reserva;` y `detalle_reserva`) | Después de crear una reserva |
-| 14 | Resultado de las pruebas en IntelliJ (todas en verde) | Clic derecho en `src/test` → *Run All Tests* |
+**Figura 7. Swagger con todos los grupos de endpoints**
+
+<img src="img/backend/07-swagger.png" alt="Swagger UI" width="800" style="border:1px solid #000">
+
+*Nota.* `http://3.84.223.117/swagger-ui/index.html`. Los endpoints están agrupados en Autenticación, Categorías, Habitaciones, Reservas, Servicios y Usuarios. El candado indica las rutas que necesitan token (botón **Authorize**).
+
+<!-- FIGURAS 8 a 12: pendientes (pantallazos tomados por la autora en Swagger y en Chrome) -->
+
+**Figura 13. Tablas `reserva` y `detalle_reserva` en MySQL**
+
+<img src="img/backend/13-mysql-reservas.png" alt="Tablas en MySQL" width="800" style="border:1px solid #000">
+
+*Nota.* Consulta hecha en el servidor con `sudo mysql hotelsol -e "SELECT ... FROM reserva; SELECT ... FROM detalle_reserva;"`. Se ve la reserva **RS007** creada desde el frontend (HB002 con oferta, 2 noches + almuerzo = $116.000) y sus líneas de detalle, guardadas por JPA/Hibernate.
+
+**Figura 14. Pruebas automatizadas del backend**
+
+<img src="img/backend/14-pruebas.png" alt="Resultado de mvn test" width="800" style="border:1px solid #000">
+
+*Nota.* `mvn test` en el servidor: 18 pruebas (6 de `ReservaServiceTest`, 4 de `JwtServiceTest` y 8 de `SeguridadIntegracionTest`), sin fallas. *BUILD SUCCESS*. En IntelliJ se obtiene lo mismo con clic derecho en `src/test` → *Run All Tests*.
