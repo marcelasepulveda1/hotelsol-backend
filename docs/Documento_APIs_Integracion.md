@@ -407,7 +407,11 @@ Estas figuras se tomaron con el backend publicado en la instancia EC2 *backend_s
 *Nota.* Con el token del VENDEDOR, `POST /api/v1/habitaciones` responde **403 Forbidden** (*"No tienes permisos para realizar esta acción"*). Spring Security solo permite esa operación al rol ADMIN.
 
 
-**El frontend envía el mismo header.** En el sitio, cada petición protegida (por ejemplo `GET /api/v1/reservas/mis-reservas` al abrir *Mis reservas*) lleva `Authorization: Bearer <accessToken>`. Lo agrega `src/api/cliente.js` del frontend con el token guardado en `localStorage`. Se puede comprobar en Chrome con **F12 → Network → mis-reservas → Headers**. En la Figura 10 se ve el mismo header en el comando *curl* que genera Swagger.
+**Figura 12. El frontend envía el token en cada petición (pestaña Network)**
+
+<img src="img/backend/12-network.png" alt="Header Authorization en la pestaña Network" width="800" style="border:1px solid #000">
+
+*Nota.* Chrome → **F12 → Network → Fetch/XHR**, con la sesión del cliente Juan Pérez iniciada en `http://52.90.20.253`. En la petición `GET /api/v1/habitaciones`, dentro de **Request headers**, aparece `Authorization: Bearer eyJhbGci…`. Lo agrega `src/api/cliente.js` del frontend en todas las peticiones cuando hay sesión, con el token guardado en `localStorage`.
 
 **Figura 13. Tablas `reserva` y `detalle_reserva` en MySQL**
 
