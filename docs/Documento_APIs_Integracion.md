@@ -380,7 +380,32 @@ Estas figuras se tomaron con el backend publicado en la instancia EC2 *backend_s
 
 *Nota.* `http://18.215.166.90/swagger-ui/index.html`. Los endpoints están agrupados en Autenticación, Categorías, Habitaciones, Reservas, Servicios y Usuarios. El candado indica las rutas que necesitan token (botón **Authorize**).
 
-<!-- FIGURAS 8 a 12: pendientes (pantallazos tomados por la autora en Swagger y en Chrome) -->
+**Figura 8. Login en Swagger (respuesta 200 con los tokens)**
+
+<img src="img/backend/08-login-swagger.png" alt="Login en Swagger" width="800" style="border:1px solid #000">
+
+*Nota.* `POST /api/v1/auth/login` con el cliente `juan@correo.cl`. El backend responde **200** con el `accessToken` (1 hora), el `refreshToken` (7 días) y los datos del usuario con su rol.
+
+**Figura 9. Botón Authorize con el token**
+
+<img src="img/backend/09-authorize.png" alt="Authorize en Swagger" width="800" style="border:1px solid #000">
+
+*Nota.* Se pega el `accessToken` en **Authorize**. Desde ahí Swagger envía el header `Authorization: Bearer <token>` en cada petición protegida (las que tienen candado).
+
+**Figura 10. Crear una reserva (201) y repetirla (409)**
+
+<img src="img/backend/10a-reserva-201.png" alt="Reserva creada 201" width="800" style="border:1px solid #000">
+
+<img src="img/backend/10b-reserva-409.png" alt="Reserva duplicada 409" width="800" style="border:1px solid #000">
+
+*Nota.* La primera petición a `POST /api/v1/reservas` crea la reserva **RS008** (HB003, 2 noches, total calculado en el servidor) y responde **201 Created**. Al repetir la misma petición, el backend detecta que las fechas se cruzan y responde **409 Conflict**: *"La habitación HB003 ya está reservada en esas fechas"*. Así se evita la sobreventa.
+
+**Figura 11. El vendedor no puede crear habitaciones (403)**
+
+<img src="img/backend/11-vendedor-403.png" alt="Vendedor recibe 403" width="800" style="border:1px solid #000">
+
+*Nota.* Con el token del VENDEDOR, `POST /api/v1/habitaciones` responde **403 Forbidden** (*"No tienes permisos para realizar esta acción"*). Spring Security solo permite esa operación al rol ADMIN.
+
 
 **Figura 13. Tablas `reserva` y `detalle_reserva` en MySQL**
 
