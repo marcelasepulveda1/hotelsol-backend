@@ -5,6 +5,10 @@ Continúa el frontend en React de la EP2 ([hotelsol-frontend](https://github.com
 
 **Autora:** Marcela Sepúlveda Huircán
 
+## API Gateway
+
+El frontend **no llama directo** a este backend: pasa por el **API Gateway** (carpeta [`gateway/`](gateway/README.md), Spring Cloud Gateway, puerto 8090). El gateway expone alias como `/hotelsol/catalogo` o `/hotelsol/ventas` y los reenvía a `/api/v1/habitaciones` y `/api/v1/reservas`.
+
 ## Tecnologías
 
 | Herramienta | Uso |

@@ -16,6 +16,22 @@
 
 ---
 
+## 0. API Gateway (alias)
+
+El frontend consume la API **a través del API Gateway** (Spring Cloud Gateway, puerto 8090). El gateway traduce cada alias a la ruta real. Las rutas `/api/v1/...` de este documento son las **internas** del backend.
+
+| Alias público | Ruta interna |
+|---|---|
+| `/hotelsol/cuentas/**` | `/api/v1/auth/**` |
+| `/hotelsol/catalogo/**` | `/api/v1/habitaciones/**` |
+| `/hotelsol/tipos/**` | `/api/v1/categorias/**` |
+| `/hotelsol/extras/**` | `/api/v1/servicios/**` |
+| `/hotelsol/ventas/**` | `/api/v1/reservas/**` |
+| `/hotelsol/informes/**` | `/api/v1/reportes/**` |
+| `/hotelsol/personas/**` | `/api/v1/usuarios/**` |
+
+Ejemplo: el frontend llama a `GET http://<servidor>:8090/hotelsol/catalogo/disponibles?checkIn=...` y el gateway lo reenvía a `GET http://<backend>:8080/api/v1/habitaciones/disponibles?checkIn=...`.
+
 ## 1. Autenticación — `/api/v1/auth`
 
 | Método HTTP | Ruta del Endpoint | Descripción | Datos de entrada | Respuestas | API pública/privada | Requiere autenticación | Roles permitidos | Observaciones |

@@ -1,0 +1,79 @@
+# Puerto del gateway: es el único que debe quedar abierto al público.
+server:
+  port: ${PORT:8090}
+
+# Dirección del backend (en AWS es la IP privada del backend_server).
+backend:
+  url: ${BACKEND_URL:http://localhost:8080}
+
+spring:
+  application:
+    name: hotelsol-gateway
+  cloud:
+    gateway:
+      # CORS se resuelve aquí, en la entrada. El backend ya no recibe el Origin.
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+            allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+            allowed-headers: '*'
+            max-age: 3600
+      default-filters:
+        - RemoveRequestHeader=Origin
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+        - AddResponseHeader=X-HotelSol-Gateway, activo
+      # Cada ruta = un alias público que se traduce a la ruta real del backend.
+      routes:
+        - id: cuentas
+          uri: ${backend.url}
+          predicates:
+            - Path=/hotelsol/cuentas, /hotelsol/cuentas/**
+          filters:
+            - RewritePath=/hotelsol/cuentas(?<resto>.*), /api/v1/auth$\{resto}
+        - id: catalogo
+          uri: ${backend.url}
+          predicates:
+            - Path=/hotelsol/catalogo, /hotelsol/catalogo/**
+          filters:
+            - RewritePath=/hotelsol/catalogo(?<resto>.*), /api/v1/habitaciones$\{resto}
+        - id: tipos
+          uri: ${backend.url}
+          predicates:
+            - Path=/hotelsol/tipos, /hotelsol/tipos/**
+          filters:
+            - RewritePath=/hotelsol/tipos(?<resto>.*), /api/v1/categorias$\{resto}
+        - id: extras
+          uri: ${backend.url}
+          predicates:
+            - Path=/hotelsol/extras, /hotelsol/extras/**
+          filters:
+            - RewritePath=/hotelsol/extras(?<resto>.*), /api/v1/servicios$\{resto}
+        - id: ventas
+          uri: ${backend.url}
+          predicates:
+            - Path=/hotelsol/ventas, /hotelsol/ventas/**
+          filters:
+            - RewritePath=/hotelsol/ventas(?<resto>.*), /api/v1/reservas$\{resto}
+        - id: informes
+          uri: ${backend.url}
+          predicates:
+            - Path=/hotelsol/informes, /hotelsol/informes/**
+          filters:
+            - RewritePath=/hotelsol/informes(?<resto>.*), /api/v1/reportes$\{resto}
+        - id: personas
+          uri: ${backend.url}
+          predicates:
+            - Path=/hotelsol/personas, /hotelsol/personas/**
+          filters:
+            - RewritePath=/hotelsol/personas(?<resto>.*), /api/v1/usuarios$\{resto}
+
+# Endpoint para revisar las rutas activas: GET /actuator/gateway/routes
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,gateway
+  endpoint:
+    gateway:
+      enabled: true

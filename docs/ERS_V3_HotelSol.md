@@ -18,7 +18,7 @@
 | 1.0 | Evaluación Parcial 1 | Primera versión de los requerimientos (levantamiento inicial). |
 | 2.0 | 25-10-2026 | Caso HotelSol y frontend en React, con BD simulada en localStorage, panel de administración, registro e inicio de sesión, contacto y pruebas unitarias. |
 | 3.0 | 29-11-2026 | Se agrega el **backend en Spring Boot** con base de datos relacional, **API REST versionada** documentada en Swagger, **autenticación JWT con roles** (Administrador, Vendedor, Cliente) e integración del frontend mediante `fetch`. |
-| 3.1 | 09-12-2026 | Versión del **Examen Final Transversal**: correcciones de diseño (fotos del norte de Chile y efecto vidrio), etiquetas semánticas HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`), autocompletar en formularios, video embebido en Nosotros, pruebas con Jasmine y Karma, y despliegue en AWS EC2. Según las correcciones del docente (2/12): **cancelación con devolución** (RF36) y **reporte de ventas** (RF37). |
+| 3.1 | 09-12-2026 | Versión del **Examen Final Transversal**: correcciones de diseño (fotos del norte de Chile y efecto vidrio), etiquetas semánticas HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`), autocompletar en formularios, video embebido en Nosotros, pruebas con Jasmine y Karma, y despliegue en AWS EC2. Según las correcciones del docente (2/12): **cancelación con devolución** (RF36) y **reporte de ventas** (RF37); **API Gateway** con alias para los servicios del backend (RF38). |
 
 ---
 
@@ -164,6 +164,7 @@ HotelSol es un hotel boutique ubicado en Providencia que registraba sus reservas
 | RF33 | Gestionar usuarios: listar, crear con cualquier rol, editar y desactivar (solo Administrador). | `/usuarios` |
 | RF36 | **Devolución:** el cliente puede cancelar sus reservas en estado *Reservado* cuyo check-in no haya pasado. Se devuelve el 100% del total con 2 o más días de anticipación y el 50% con menos. Queda registrada la fecha, el monto y el motivo. | `PUT /reservas/{id}/cancelar` · Mis reservas |
 | RF37 | **Reporte de ventas** (solo Administrador): total vendido, devoluciones, ingreso neto, ticket promedio, ventas por mes, por habitación y servicios más vendidos. | `GET /reportes/ventas` · Panel → Reporte de ventas |
+| RF38 | **API Gateway**: el frontend consume los servicios solo a través de un gateway (Spring Cloud Gateway, puerto 8090) que expone alias (`/hotelsol/catalogo`, `/hotelsol/ventas`, `/hotelsol/cuentas`, etc.) y oculta las rutas internas `/api/v1`. | Carpeta `gateway/` del backend |
 
 ### 3.6 Información y contacto
 
