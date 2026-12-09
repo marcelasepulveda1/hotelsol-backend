@@ -108,6 +108,8 @@ Para probar las rutas protegidas:
 | GET | `/reservas/mis-reservas` | Autenticado |
 | POST | `/reservas` | CLIENTE, ADMIN |
 | PUT | `/reservas/{id}/estado` | ADMIN |
+| PUT | `/reservas/{id}/cancelar` | CLIENTE (las suyas), ADMIN |
+| GET | `/reportes/ventas` | ADMIN |
 | DELETE | `/reservas/{id}` | ADMIN |
 | GET / POST / PUT / DELETE | `/usuarios` | ADMIN |
 

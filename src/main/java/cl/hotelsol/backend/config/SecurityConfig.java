@@ -69,10 +69,14 @@ public class SecurityConfig {
                         // Reservas propias del cliente
                         .requestMatchers(HttpMethod.GET, API + "/reservas/mis-reservas").authenticated()
                         .requestMatchers(HttpMethod.POST, API + "/reservas").hasAnyRole("CLIENTE", "ADMIN")
+                        // Cancelar una reserva con devolución: el cliente (las suyas) o el ADMIN
+                        .requestMatchers(HttpMethod.PUT, API + "/reservas/*/cancelar").hasAnyRole("CLIENTE", "ADMIN")
                         // Lista y detalle de reservas (órdenes): ADMIN y VENDEDOR
                         .requestMatchers(HttpMethod.GET, API + "/reservas/**").hasAnyRole("ADMIN", "VENDEDOR")
                         // Cambiar estado o eliminar reservas: solo ADMIN
                         .requestMatchers(API + "/reservas/**").hasRole("ADMIN")
+                        // Reporte de ventas: solo ADMIN
+                        .requestMatchers(API + "/reportes/**").hasRole("ADMIN")
                         // Gestión de usuarios: solo ADMIN
                         .requestMatchers(API + "/usuarios/**").hasRole("ADMIN")
                         // Cualquier otra ruta requiere estar autenticado

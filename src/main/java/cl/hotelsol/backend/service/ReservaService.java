@@ -7,10 +7,12 @@ import cl.hotelsol.backend.exception.ReglaNegocioException;
 import cl.hotelsol.backend.model.*;
 import cl.hotelsol.backend.repository.ReservaRepository;
 import cl.hotelsol.backend.repository.UsuarioRepository;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.EnumSet;
 import java.util.List;
@@ -114,6 +116,43 @@ public class ReservaService {
         }
         reserva.setEstado(nuevoEstado);
         return ReservaResponse.de(reservaRepository.save(reserva));
+    }
+
+    /** Días de anticipación para devolver el 100%; con menos aviso se devuelve el 50%. */
+    public static final int DIAS_DEVOLUCION_TOTAL = 2;
+
+    /**
+     * Cancela una reserva y registra la devolución del dinero (devolución de "producto").
+     * Reglas:
+     * 1. El cliente solo puede cancelar SUS reservas; el administrador puede cancelar cualquiera.
+     * 2. Solo se cancela una reserva en estado RESERVADO y cuya fecha de check-in no haya pasado.
+     * 3. Con 2 o más días de anticipación al check-in se devuelve el 100% del total; con menos, el 50%.
+     * 4. La reserva queda CANCELADO y la habitación vuelve a estar libre en esas fechas.
+     */
+    @Transactional
+    public ReservaResponse cancelar(Long id, String correoUsuario, boolean esAdmin, String motivo) {
+        Reserva reserva = buscar(id);
+        if (!esAdmin && !reserva.getUsuario().getCorreo().equals(correoUsuario)) {
+            throw new AccessDeniedException("No puedes cancelar una reserva de otro usuario");
+        }
+        if (reserva.getEstado() != EstadoReserva.RESERVADO) {
+            throw new ReglaNegocioException("Solo se pueden cancelar reservas en estado RESERVADO (estado actual: "
+                    + reserva.getEstado() + ")", true);
+        }
+        if (reserva.getCheckIn().isBefore(LocalDate.now())) {
+            throw new ReglaNegocioException("No se puede cancelar: la fecha de check-in ya pasó", true);
+        }
+        reserva.setMontoDevolucion(calcularDevolucion(reserva.getTotal(), LocalDate.now(), reserva.getCheckIn()));
+        reserva.setFechaCancelacion(LocalDateTime.now());
+        reserva.setMotivoCancelacion(motivo == null || motivo.isBlank() ? null : motivo.trim());
+        reserva.setEstado(EstadoReserva.CANCELADO);
+        return ReservaResponse.de(reservaRepository.save(reserva));
+    }
+
+    /** 100% si se cancela con 2 o más días de anticipación al check-in; si no, 50%. */
+    public static int calcularDevolucion(int total, LocalDate hoy, LocalDate checkIn) {
+        long dias = ChronoUnit.DAYS.between(hoy, checkIn);
+        return dias >= DIAS_DEVOLUCION_TOTAL ? total : total / 2;
     }
 
     @Transactional

@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -127,5 +128,77 @@ class ReservaServiceTest {
 
         assertThatThrownBy(() -> reservaService.cambiarEstado(1L, EstadoReserva.CHECK_IN))
                 .isInstanceOf(ReglaNegocioException.class);
+    }
+
+    // ---------- Cancelación con devolución ----------
+
+    private Reserva reservaDe(Usuario dueno, LocalDate checkIn) {
+        Reserva r = new Reserva();
+        r.setId(10L);
+        r.setUsuario(dueno);
+        r.setHabitacion(habitacion);
+        r.setHuesped("Juan Pérez");
+        r.setCheckIn(checkIn);
+        r.setCheckOut(checkIn.plusDays(2));
+        r.setNoches(2);
+        r.setTotal(104000);
+        r.setEstado(EstadoReserva.RESERVADO);
+        return r;
+    }
+
+    @Test
+    void cancelarConAnticipacionDevuelveElTotalYLiberaLaHabitacion() {
+        // Arrange: reserva del mismo cliente con check-in en 10 días
+        Reserva r = reservaDe(cliente, LocalDate.now().plusDays(10));
+        when(reservaRepository.findById(10L)).thenReturn(Optional.of(r));
+        when(reservaRepository.save(any(Reserva.class))).thenAnswer(inv -> inv.getArgument(0));
+        // Act
+        ReservaResponse res = reservaService.cancelar(10L, "juan@correo.cl", false, "Cambio de planes");
+        // Assert
+        assertThat(res.estado()).isEqualTo(EstadoReserva.CANCELADO);
+        assertThat(res.montoDevolucion()).isEqualTo(104000);
+        assertThat(res.motivoCancelacion()).isEqualTo("Cambio de planes");
+        assertThat(res.fechaCancelacion()).isNotNull();
+    }
+
+    @Test
+    void cancelarConMenosDeDosDiasDevuelveLaMitad() {
+        Reserva r = reservaDe(cliente, LocalDate.now().plusDays(1));
+        when(reservaRepository.findById(10L)).thenReturn(Optional.of(r));
+        when(reservaRepository.save(any(Reserva.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        ReservaResponse res = reservaService.cancelar(10L, "juan@correo.cl", false, null);
+
+        assertThat(res.montoDevolucion()).isEqualTo(52000);
+    }
+
+    @Test
+    void unClienteNoPuedeCancelarLaReservaDeOtro() {
+        Usuario otro = new Usuario("Ana Silva", "ana@correo.cl", "x", Rol.CLIENTE);
+        when(reservaRepository.findById(10L)).thenReturn(Optional.of(reservaDe(otro, LocalDate.now().plusDays(10))));
+
+        assertThatThrownBy(() -> reservaService.cancelar(10L, "juan@correo.cl", false, null))
+                .isInstanceOf(AccessDeniedException.class);
+        verify(reservaRepository, never()).save(any());
+    }
+
+    @Test
+    void noSePuedeCancelarUnaReservaQueYaHizoCheckIn() {
+        Reserva r = reservaDe(cliente, LocalDate.now().plusDays(10));
+        r.setEstado(EstadoReserva.CHECK_IN);
+        when(reservaRepository.findById(10L)).thenReturn(Optional.of(r));
+
+        assertThatThrownBy(() -> reservaService.cancelar(10L, "juan@correo.cl", true, null))
+                .isInstanceOf(ReglaNegocioException.class)
+                .hasMessageContaining("RESERVADO");
+    }
+
+    @Test
+    void noSePuedeCancelarSiElCheckInYaPaso() {
+        when(reservaRepository.findById(10L)).thenReturn(Optional.of(reservaDe(cliente, LocalDate.now().minusDays(1))));
+
+        assertThatThrownBy(() -> reservaService.cancelar(10L, "juan@correo.cl", false, null))
+                .isInstanceOf(ReglaNegocioException.class)
+                .hasMessageContaining("ya pasó");
     }
 }

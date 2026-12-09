@@ -93,7 +93,14 @@
 | GET | `/api/v1/reservas/mis-reservas` | Reservas del usuario autenticado | N/A | 200: Éxito | Privada | Sí | Todos | El usuario se obtiene del token |
 | POST | `/api/v1/reservas` | Crea una reserva | `{"habitacionId":2,"huesped":"Juan Pérez","checkIn":"2026-12-10","checkOut":"2026-12-12","servicios":[{"servicioId":3,"cantidad":1}]}` | 201: Creada · 400: Fechas inválidas · 409: Habitación ocupada o en mantención | Privada | Sí | CLIENTE, ADMIN | **Sin sobreventa.** El total lo calcula el servidor |
 | PUT | `/api/v1/reservas/{id}/estado` | Cambia el estado | `{"estado":"CHECK_IN"}` | 200 · 400: Reserva cerrada · 404 | Privada | Sí | ADMIN | Estados: RESERVADO, CHECK_IN, HOSPEDADO, CHECK_OUT, CANCELADO |
+| PUT | `/api/v1/reservas/{id}/cancelar` | Cancela una reserva y registra la **devolución** | `{"motivo":"Cambio de planes"}` (opcional) | 200 · 403: Reserva de otro usuario · 404 · 409: No está en RESERVADO o el check-in ya pasó | Privada | Sí | CLIENTE (las suyas), ADMIN | Devuelve el 100% con 2 o más días de anticipación al check-in; si no, el 50% |
 | DELETE | `/api/v1/reservas/{id}` | Elimina una reserva | N/A | 204 · 404 | Privada | Sí | ADMIN | — |
+
+### Reportes
+
+| Método | Endpoint | Descripción | Cuerpo | Respuestas | Acceso | Token | Rol | Observaciones |
+|---|---|---|---|---|---|---|---|---|
+| GET | `/api/v1/reportes/ventas` | Reporte de ventas del hotel | N/A | 200 · 401 · 403 | Privada | Sí | ADMIN | Total vendido, devoluciones, ingreso neto, ticket promedio, ventas por mes, por habitación y servicios más vendidos |
 
 **Ejemplo de respuesta (`POST /reservas`, código 201):**
 ```json

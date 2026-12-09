@@ -1,5 +1,6 @@
 package cl.hotelsol.backend.controller;
 
+import cl.hotelsol.backend.dto.CancelacionRequest;
 import cl.hotelsol.backend.dto.EstadoRequest;
 import cl.hotelsol.backend.dto.ReservaRequest;
 import cl.hotelsol.backend.dto.ReservaResponse;
@@ -55,6 +56,16 @@ public class ReservaController {
             description = "RESERVADO, CHECK_IN, HOSPEDADO, CHECK_OUT o CANCELADO")
     public ReservaResponse cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoRequest req) {
         return reservaService.cambiarEstado(id, req.estado());
+    }
+
+    @PutMapping("/{id}/cancelar")
+    @Operation(summary = "Cancelar una reserva y solicitar la devolución (CLIENTE dueño o ADMIN)",
+            description = "Solo reservas en estado RESERVADO. Devuelve el 100% con 2 o más días de anticipación al check-in; si no, el 50%.")
+    public ReservaResponse cancelar(@PathVariable Long id,
+                                    @Valid @RequestBody(required = false) CancelacionRequest req,
+                                    Authentication auth) {
+        boolean esAdmin = auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        return reservaService.cancelar(id, auth.getName(), esAdmin, req == null ? null : req.motivo());
     }
 
     @DeleteMapping("/{id}")

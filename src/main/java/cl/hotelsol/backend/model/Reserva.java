@@ -52,6 +52,16 @@ public class Reserva {
     @Column(name = "fecha_creacion", nullable = false)
     private LocalDateTime fechaCreacion = LocalDateTime.now();
 
+    /** Devolución: cuándo se canceló, cuánto se devuelve al cliente y por qué. */
+    @Column(name = "fecha_cancelacion")
+    private LocalDateTime fechaCancelacion;
+
+    @Column(name = "monto_devolucion")
+    private Integer montoDevolucion;
+
+    @Column(name = "motivo_cancelacion", length = 200)
+    private String motivoCancelacion;
+
     /** Relación BOLETA → DETALLE_BOLETA. */
     @OneToMany(mappedBy = "reserva", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetalleReserva> detalles = new ArrayList<>();
@@ -83,6 +93,12 @@ public class Reserva {
     public void setEstado(EstadoReserva estado) { this.estado = estado; }
     public LocalDateTime getFechaCreacion() { return fechaCreacion; }
     public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+    public LocalDateTime getFechaCancelacion() { return fechaCancelacion; }
+    public void setFechaCancelacion(LocalDateTime fechaCancelacion) { this.fechaCancelacion = fechaCancelacion; }
+    public Integer getMontoDevolucion() { return montoDevolucion; }
+    public void setMontoDevolucion(Integer montoDevolucion) { this.montoDevolucion = montoDevolucion; }
+    public String getMotivoCancelacion() { return motivoCancelacion; }
+    public void setMotivoCancelacion(String motivoCancelacion) { this.motivoCancelacion = motivoCancelacion; }
     public List<DetalleReserva> getDetalles() { return detalles; }
     public void setDetalles(List<DetalleReserva> detalles) { this.detalles = detalles; }
 }

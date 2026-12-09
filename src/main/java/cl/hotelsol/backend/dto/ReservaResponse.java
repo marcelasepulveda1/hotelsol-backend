@@ -23,7 +23,10 @@ public record ReservaResponse(
         Integer total,
         EstadoReserva estado,
         LocalDateTime fechaCreacion,
-        List<Detalle> detalles) {
+        List<Detalle> detalles,
+        LocalDateTime fechaCancelacion,
+        Integer montoDevolucion,
+        String motivoCancelacion) {
 
     public record Detalle(String descripcion, Integer cantidad, Integer precioUnitario, Integer subtotal) {
         static Detalle de(DetalleReserva d) {
@@ -46,6 +49,9 @@ public record ReservaResponse(
                 r.getTotal(),
                 r.getEstado(),
                 r.getFechaCreacion(),
-                r.getDetalles().stream().map(Detalle::de).toList());
+                r.getDetalles().stream().map(Detalle::de).toList(),
+                r.getFechaCancelacion(),
+                r.getMontoDevolucion(),
+                r.getMotivoCancelacion());
     }
 }
