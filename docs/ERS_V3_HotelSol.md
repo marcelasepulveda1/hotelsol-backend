@@ -1,10 +1,10 @@
 # Especificación de Requerimientos de Software (ERS) — Versión 3 (final)
 
 **Proyecto:** HotelSol — Sistema de reservas en línea (Frontend + Backend)
-**Asignatura:** DSY1104 Desarrollo Fullstack II — Evaluación Parcial 3
+**Asignatura:** DSY1104 Desarrollo Fullstack II — Evaluación Parcial 3 y Evaluación Final Transversal
 **Autora:** Marcela Sepúlveda Huircán
 **Institución:** Duoc UC
-**Fecha:** 29 de noviembre de 2026
+**Fecha:** 9 de diciembre de 2026
 **Repositorios:**
 - Frontend: https://github.com/marcelasepulveda1/hotelsol-frontend
 - Backend: https://github.com/marcelasepulveda1/hotelsol-backend
@@ -18,6 +18,7 @@
 | 1.0 | Evaluación Parcial 1 | Primera versión de los requerimientos (levantamiento inicial). |
 | 2.0 | 25-10-2026 | Caso HotelSol y frontend en React, con BD simulada en localStorage, panel de administración, registro e inicio de sesión, contacto y pruebas unitarias. |
 | 3.0 | 29-11-2026 | Se agrega el **backend en Spring Boot** con base de datos relacional, **API REST versionada** documentada en Swagger, **autenticación JWT con roles** (Administrador, Vendedor, Cliente) e integración del frontend mediante `fetch`. |
+| 3.1 | 09-12-2026 | Versión del **Examen Final Transversal**: correcciones de diseño (fotos del norte de Chile y efecto vidrio), etiquetas semánticas HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`), autocompletar en formularios, video embebido en Nosotros, documento de cobertura actualizado (36 pruebas) y despliegue en AWS EC2. |
 
 ---
 
