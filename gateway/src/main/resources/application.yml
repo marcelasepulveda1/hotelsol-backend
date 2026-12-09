@@ -67,6 +67,11 @@ spring:
             - Path=/hotelsol/personas, /hotelsol/personas/**
           filters:
             - RewritePath=/hotelsol/personas(?<resto>.*), /api/v1/usuarios$\{resto}
+        # Documentación Swagger del backend (solo lectura, sin alias)
+        - id: swagger
+          uri: ${backend.url}
+          predicates:
+            - Path=/swagger-ui.html, /swagger-ui/**, /v3/api-docs, /v3/api-docs/**
 
 # Endpoint para revisar las rutas activas: GET /actuator/gateway/routes
 management:

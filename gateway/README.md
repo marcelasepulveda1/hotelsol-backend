@@ -28,6 +28,7 @@ Llamar a `/api/v1/...` o a un nombre sin alias a través del gateway responde **
 - **CORS en la entrada:** los orígenes permitidos se configuran en el gateway (`CORS_ORIGINS`). Quita el header `Origin` antes de reenviar, para que el backend no repita las cabeceras CORS.
 - **Cabecera `X-HotelSol-Gateway: activo`** en cada respuesta, para comprobar que la petición pasó por el gateway.
 - **El token JWT** (`Authorization: Bearer ...`) pasa tal cual: la seguridad por roles la sigue validando el backend.
+- **Swagger:** `/swagger-ui/**` y `/v3/api-docs` pasan tal cual, para ver la documentación.
 - **Rutas activas:** `GET http://localhost:8090/actuator/gateway/routes`.
 
 ## Cómo ejecutar
@@ -59,4 +60,4 @@ mvn test
 - se conservan los parámetros de la URL;
 - las rutas internas no quedan expuestas.
 
-En total son 10 casos.
+Además revisa que Swagger pase. En total son 11 casos.

@@ -73,6 +73,13 @@ class GatewayRutasTest {
         cliente.get().uri("/hotelsol/habitaciones").exchange().expectStatus().isNotFound();
     }
 
+    @Test
+    void dejaPasarLaDocumentacionSwagger() {
+        cliente.get().uri("/v3/api-docs").exchange()
+                .expectStatus().isOk()
+                .expectBody(String.class).isEqualTo("/v3/api-docs");
+    }
+
     /** Backend falso: responde 200 con la ruta (y query) que le llegó. */
     private static HttpServer iniciarBackendFalso() {
         try {
